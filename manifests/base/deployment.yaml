@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: super-important-app
+  labels:
+    app: super-important-app
+    backstage.io/kubernetes-id: super-important-app
+spec:
+  selector:
+    matchLabels:
+      app: super-important-app
+  template:
+    metadata:
+      labels:
+        app: super-important-app
+        backstage.io/kubernetes-id: super-important-app
+    spec:
+      containers:
+        - name: super-important-app
+          image: CHANGE_ME
+          ports:
+            - containerPort: 8080
+              name: http
+          resources:
+            limits:
+              cpu: 1
+              memory: 1024Mi

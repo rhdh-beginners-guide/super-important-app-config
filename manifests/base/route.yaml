@@ -1,0 +1,16 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: super-important-app
+  labels:
+    app: super-important-app
+    app.kubernetes.io/component: super-important-app
+    app.kubernetes.io/instance: super-important-app
+spec:
+  to:
+    kind: Service
+    name: super-important-app
+    weight: 100
+  port:
+    targetPort: http
+  wildcardPolicy: None
